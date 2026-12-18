@@ -54,7 +54,7 @@ export type MiraiEvent = {
 	};
 }[EntityId];
 
-export type Handler = (e: MiraiEvent) => void;
+export type Handler = (e: MiraiEvent | ClockEvent) => void;
 
 export type Services = Register extends {
 	services: infer S extends Record<string, string>;
@@ -101,8 +101,20 @@ export type AutomationContext<R extends Cap> = {
 	log: (...a: unknown[]) => void;
 } & { [K in R]: Capabilities[K] };
 
+export type ClockEvent = {
+	source: "clock";
+	event_type: "time";
+	entity_id?: never; // keeps `event.entity_id !== "..."` checks compiling in existing automations
+	cron: string;
+	firedAt: Date;
+};
+
 export type Automation<R extends Cap = never> = {
-	f: (e: MiraiEvent, ctx: AutomationContext<R>) => void | Promise<unknown>;
+	f: (
+		event: MiraiEvent | ClockEvent,
+		context: AutomationContext<R>,
+	) => void | Promise<unknown>;
+	cron: string[];
 	require?: R[];
 };
 

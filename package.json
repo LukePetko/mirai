@@ -18,6 +18,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
+		"croner": "^11.2.0",
 		"home-assistant-js-websocket": "^9.7.0",
 		"zod": "^4.6.5"
 	},
